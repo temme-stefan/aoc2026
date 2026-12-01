@@ -37,6 +37,7 @@ const baseReplacer = (pattern:string) => {
         case "t_year":
             return `${year}`;
     }
+    return pattern;
 };
 const urlOfDay = url_template.replace(replacer, baseReplacer);
 const inputUrl = inputUrl_template.replace(replacer, baseReplacer);

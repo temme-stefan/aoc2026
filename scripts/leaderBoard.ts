@@ -26,7 +26,7 @@ interface LeaderboardResponse {
 }
 
 const year = process.env.YEAR;
-const leaderBoard = process.env.LEADERBOARD;
+const leaderBoard = process.env.LEADERBOARD ?? "";
 if (!Number.isFinite(parseInt(leaderBoard))) {
     throw "leaderboard not given"
 }
@@ -48,7 +48,7 @@ Object.values(memberData).forEach(({id, name, local_score, stars, completion_day
     );
     [...a.entries()].forEach(([key, time]) => {
         starKeyToMemberTime.has(key) || starKeyToMemberTime.set(key, new Map());
-        starKeyToMemberTime.get(key).set(id, time);
+        starKeyToMemberTime.get(key)!.set(id, time);
     })
 });
 const starwise = [...starKeyToMemberTime.keys()].sort((a, b) => {
@@ -56,7 +56,7 @@ const starwise = [...starKeyToMemberTime.keys()].sort((a, b) => {
     const [b0, b1] = b.split("-").map(Number);
     return Math.sign(a0 == b0 ? a1 - b1 : a0 - b0);
 }).map(key => {
-    const memberTime = starKeyToMemberTime.get(key);
+    const memberTime = starKeyToMemberTime.get(key)!;
     const sortedMember = [...memberTime.entries()].sort((a, b) => Math.sign(a[1] - b[1])).map(x => x[0]);
     const memberScores = Object.fromEntries([...members.values()].map(m => [m.name, memberTime.has(m.id) ? members.size - sortedMember.indexOf(m.id) : 0]));
     return {key, ...memberScores};
