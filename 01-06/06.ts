@@ -80,10 +80,11 @@ const solve = (data: string, [id1, id2, id3]: [TCoord, TCoord, TCoord], searchID
         [mirror, rotate, rotate, rotate]
     ].map(steps => steps.reduce((a, step) => (x => step(a(x))), (x: TCoord) => x))
 
-    const pairs = [{d: delta(id1, id2), pos: [pos1, pos2]}, {
-        d: delta(id1, id3),
-        pos: [pos1, pos3]
-    }, {d: delta(id2, id3), pos: [pos2, pos3]}];
+    const pairs = [
+        {d: delta(id1, id2), pos: [pos1, pos2]},
+        {d: delta(id1, id3), pos: [pos1, pos3]},
+        {d: delta(id2, id3), pos: [pos2, pos3]}
+    ];
     const orientation = options.find(f => pairs.every(({pos, d}) => {
         const testD = delta(f(pos[0]), f(pos[1]));
         return testD[0] == d[0] && testD[1] == d[1];
